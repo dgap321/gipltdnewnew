@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core UI */
+    --background: 0 0% 100%;
+    --foreground: 210 100% 12%; /* Deep Navy Blue */
+    --border: 220 20% 90%;
+    --input: 220 20% 96%;
+    --ring: 210 100% 12%;
+    
+    /* Brand Colors - Deep Navy Blue (#001F3F) */
+    --primary: 210 100% 12%; 
+    --primary-hover: 210 100% 8%;
+    --primary-light: 210 100% 18%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 210 80% 20%;
+    --secondary-foreground: 0 0% 100%;
+    
+    --accent: 210 100% 12%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Supporting Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --muted: 210 20% 96%;
+    --muted-foreground: 210 60% 30%; /* Muted Navy Blue */
+    
+    --card: 0 0% 100%;
+    --card-foreground: 210 100% 12%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 100% 12%;
+    
+    --radius: 0.5rem;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 210 100% 12%;
+    --sidebar-primary: 210 100% 12%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 100% 12%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 20% 90%;
+    --sidebar-ring: 210 100% 12%;
+
+    /* Typography Color System (WCAG AA Compliant) */
+    --heading-color: 210 100% 12%;     /* Deep Navy Blue #001F3F */
+    --text-color: 210 100% 12%;        /* Deep Navy Blue #001F3F */
+    --footer-text-color: 210 40% 98%;  /* Light Grey #F7FAFC */
+    --link-color: 210 100% 12%;        /* Navy Blue #001F3F */
+    --button-text-color: 0 0% 100%;
+  }
+  
+  .dark {
+    --background: 220 45% 10%;
+    --foreground: 210 40% 98%;
+    --border: 220 20% 20%;
+    --input: 220 20% 15%;
+    --ring: 210 100% 60%;
+    
+    /* Adjusted for Dark Mode Contrast */
+    --primary: 210 100% 60%;
+    --primary-hover: 210 100% 50%;
+    --primary-light: 210 100% 70%;
+    --primary-foreground: 210 100% 10%;
+    
+    --secondary: 210 40% 60%;
+    --secondary-foreground: 220 45% 10%;
+    
+    --accent: 210 100% 60%;
+    --accent-foreground: 210 100% 10%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --muted: 220 20% 15%;
+    --muted-foreground: 210 40% 70%;
+    
+    --card: 220 45% 12%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 220 45% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Typography Color System - Dark Mode Overrides for Contrast */
+    --heading-color: 210 40% 98%;
+    --text-color: 210 40% 90%;
+    --footer-text-color: 215 13% 17%;
+    --link-color: 210 100% 80%;
+    --button-text-color: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background;
+    color: hsl(var(--text-color));
+    font-family: 'Outfit', sans-serif;
+    overflow-x: clip;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: hsl(var(--heading-color));
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  
+  p {
+    color: hsl(var(--text-color));
+  }
+
+  a {
+    color: hsl(var(--link-color));
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    color: hsl(var(--primary-hover));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
